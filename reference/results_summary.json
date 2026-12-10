@@ -1,0 +1,256 @@
+{
+ "mode": "full",
+ "n_explain": 1000,
+ "s08_data_model": {
+  "n": 253680,
+  "n_features": 21,
+  "prevalence_pct": 13.9,
+  "trees": 109,
+  "test_auroc": 0.829,
+  "test_auprc": 0.429,
+  "test_f1": 0.468,
+  "split": [
+   177576,
+   38052,
+   38052
+  ]
+ },
+ "s03_waterfall": {
+  "index_in_explain_set": 86,
+  "base_pct": 15.38,
+  "fx_pct": 46.15,
+  "top7": [
+   {
+    "feature": "GenHlth",
+    "value": 5.0,
+    "shap_pp": 21.23
+   },
+   {
+    "feature": "HighBP",
+    "value": 1.0,
+    "shap_pp": 7.55
+   },
+   {
+    "feature": "HighChol",
+    "value": 0.0,
+    "shap_pp": -5.62
+   },
+   {
+    "feature": "Education",
+    "value": 2.0,
+    "shap_pp": 5.18
+   },
+   {
+    "feature": "BMI",
+    "value": 31.0,
+    "shap_pp": 2.01
+   },
+   {
+    "feature": "Income",
+    "value": 5.0,
+    "shap_pp": 1.93
+   },
+   {
+    "feature": "AnyHealthcare",
+    "value": 0.0,
+    "shap_pp": -1.88
+   }
+  ],
+  "other14_sum_pp": 0.36
+ },
+ "s09_shap_types": {
+  "base_pct": 13.92,
+  "spearman_per_patient": {
+   "interventional vs path-dependent": 0.97,
+   "interventional vs observational": 0.73,
+   "path-dependent vs observational": 0.73
+  },
+  "top3_pp": {
+   "interventional": {
+    "GenHlth": 4.77,
+    "BMI": 3.8,
+    "HighBP": 3.18
+   },
+   "observational": {
+    "GenHlth": 4.93,
+    "HighBP": 4.82,
+    "BMI": 4.65
+   },
+   "path-dependent": {
+    "GenHlth": 5.48,
+    "HighBP": 4.96,
+    "BMI": 3.93
+   }
+  },
+  "top5_same_set": true,
+  "top5": {
+   "interventional": [
+    "GenHlth",
+    "BMI",
+    "HighBP",
+    "Age",
+    "HighChol"
+   ],
+   "observational": [
+    "GenHlth",
+    "HighBP",
+    "BMI",
+    "HighChol",
+    "Age"
+   ],
+   "path-dependent": [
+    "GenHlth",
+    "HighBP",
+    "BMI",
+    "Age",
+    "HighChol"
+   ]
+  }
+ },
+ "s11_s12_topk_interventional_pp": {
+  "zero": {
+   "Top": 9.41,
+   "Random": 4.14,
+   "Bottom": 0.58,
+   "pct_Top_gt_Random": 86.0,
+   "dTop_Random": 5.28,
+   "CI95": [
+    4.82,
+    5.74
+   ]
+  },
+  "representative": {
+   "Top": 7.92,
+   "Random": 2.44,
+   "Bottom": 0.05,
+   "pct_Top_gt_Random": 97.1,
+   "dTop_Random": 5.47,
+   "CI95": [
+    5.04,
+    5.91
+   ]
+  },
+  "noise": {
+   "Top": 3.28,
+   "Random": 1.74,
+   "Bottom": 0.72,
+   "pct_Top_gt_Random": 94.4,
+   "dTop_Random": 1.54,
+   "CI95": [
+    1.45,
+    1.63
+   ]
+  },
+  "knn": {
+   "Top": 8.46,
+   "Random": 2.4,
+   "Bottom": 0.19,
+   "pct_Top_gt_Random": 99.8,
+   "dTop_Random": 6.06,
+   "CI95": [
+    5.79,
+    6.32
+   ]
+  },
+  "knn_sorted_ties": {
+   "Top": 8.45,
+   "Random": 2.39,
+   "Bottom": 0.19,
+   "pct_Top_gt_Random": 99.9,
+   "dTop_Random": 6.06,
+   "CI95": [
+    5.79,
+    6.32
+   ],
+   "mean_curve_dips_K": "13 14 16 17 20"
+  }
+ },
+ "s12_all_12_combos_Top_gt_Random_gt_Bottom": true,
+ "s15_rank_interventional": {
+  "zero": {
+   "rho": 0.78,
+   "moved_ge5": {
+    "CholCheck": "11 -> 2",
+    "HvyAlcoholConsump": "9 -> 18",
+    "AnyHealthcare": "19 -> 10",
+    "Education": "13 -> 8"
+   }
+  },
+  "representative": {
+   "rho": 0.94,
+   "moved_ge5": {
+    "HvyAlcoholConsump": "9 -> 15"
+   }
+  },
+  "noise": {
+   "rho": 0.79,
+   "moved_ge5": {
+    "CholCheck": "11 -> 1",
+    "Stroke": "18 -> 9",
+    "AnyHealthcare": "19 -> 14",
+    "Income": "7 -> 12"
+   }
+  },
+  "knn": {
+   "rho": 0.96,
+   "moved_ge5": {}
+  }
+ },
+ "s15_CholCheck_rank": {
+  "shap": 11,
+  "zero": 2,
+  "representative": 14,
+  "noise": 1,
+  "knn": 14
+ },
+ "s16_global_spearman": {
+  "interventional": {
+   "zero": 0.78,
+   "representative": 0.94,
+   "noise": 0.79,
+   "knn": 0.96
+  },
+  "path-dependent": {
+   "zero": 0.76,
+   "representative": 0.93,
+   "noise": 0.79,
+   "knn": 0.97
+  },
+  "observational": {
+   "zero": 0.64,
+   "representative": 0.85,
+   "noise": 0.55,
+   "knn": 0.83
+  }
+ },
+ "s16_range": [
+  0.55,
+  0.97
+ ],
+ "supp_spearman_per_patient": {
+  "interventional": {
+   "zero": 0.32,
+   "representative": 0.53,
+   "noise": 0.57,
+   "knn": 0.7
+  },
+  "observational": {
+   "zero": 0.23,
+   "representative": 0.54,
+   "noise": 0.32,
+   "knn": 0.63
+  },
+  "path-dependent": {
+   "zero": 0.3,
+   "representative": 0.53,
+   "noise": 0.62,
+   "knn": 0.7
+  }
+ },
+ "supp_pct_sensitivity_close_to_shap_R_lt_0.1": {
+  "zero": 3.3,
+  "representative": 4.7,
+  "noise": 6.6,
+  "knn": 9.1
+ }
+}

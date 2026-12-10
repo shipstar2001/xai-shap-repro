@@ -1,0 +1,11 @@
+# 원 실험 환경: Python 3.13, Linux x86-64
+# 버전이 다르면 SHAP·XGBoost 수치가 소수점 아래에서 조금 달라질 수 있다.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+matplotlib==3.11.2
+joblib==1.6.0
+ucimlrepo==0.0.7
