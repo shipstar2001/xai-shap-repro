@@ -1,7 +1,7 @@
 # SHAP의 일관성과 충실성: 당뇨병 예측 모델에서 SHAP 설명가능성 검증과 민감도 비교
 
-설명 및 신뢰 가능한 AI 팀 프로젝트 (9팀: 배성훈 · 전한결 · 백수진 · 최문준) 발표의 실험 재현 코드입니다.
-UCI CDC Diabetes Health Indicators 데이터에 XGBoost를 학습하고, 발표의 세 연구 질문을 처음부터 다시 계산합니다.
+설명 및 신뢰 가능한 AI 팀 프로젝트 (9팀: 배성훈 · 전한결 · 백수진 · 최문준)의 실험 재현 코드입니다.
+UCI CDC Diabetes Health Indicators 데이터에 XGBoost를 학습하고, 세 연구 질문에 대한 실험을 처음부터 계산합니다.
 
 | | 연구 질문 | 실험 |
 |---|---|---|
@@ -25,7 +25,7 @@ python run_all.py --from 4           # 4단계부터 다시 실행 (앞 단계 �
 - Jupyter에서는 `reproduce.ipynb`를 위에서부터 실행하면 됩니다.
 - 단계별로 따로 실행해도 됩니다. 순서는 `run_all.py`의 `STEPS`와 같습니다.
 
-## 2. 파일과 발표 슬라이드 대응
+## 2. 파일과 슬라이드 대응
 
 | 파일 | 내용 | 출력 (`out/`) | 슬라이드 |
 |---|---|---|---|
@@ -36,8 +36,8 @@ python run_all.py --from 4           # 4단계부터 다시 실행 (앞 단계 �
 | `s2b_shap_matched.py` | SHAP 3종, 배경 Train 10,000명 (Observational 후보와 동일) | `shap3_matched.pkl` | 9 |
 | `s3_sens.py` | 단일 변수 민감도 (대체 방법 4종) | `sens_random.pkl` | 14–16 |
 | `s4_topk.py` | Top/Random/Bottom-K 누적 대체 (SHAP 3종 × 대체 4종) | `topk_random.pkl`, `topk_sorted.pkl` | 11, 12 |
-| `s5_results.py` | 발표 수치 계산, 표 정리 | `results_summary.json`, `tables/*.csv` | 3, 8, 9, 11, 12, 15, 16 |
-| `make_figures.py` | 발표 그림 | `figures/*.png`, `figures/*.pdf` | 3, 8, 9, 11, 12, 15, 16 |
+| `s5_results.py` | 결과 수치 계산, 표 정리 | `results_summary.json`, `tables/*.csv` | 3, 8, 9, 11, 12, 15, 16 |
+| `make_figures.py` | 결과 그림 | `figures/*.png`, `figures/*.pdf` | 3, 8, 9, 11, 12, 15, 16 |
 | `run_all.py` | 위 단계를 순서대로 실행 | `run_log.txt` | – |
 | `reference/` | 전체 실행(`python run_all.py`) 결과 | – | – |
 

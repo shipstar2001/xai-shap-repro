@@ -38,7 +38,7 @@ CFG = dict(
 
 BINARY = ['HighBP', 'HighChol', 'CholCheck', 'Smoker', 'Stroke', 'HeartDiseaseorAttack', 'PhysActivity', 'Fruits',
           'Veggies', 'HvyAlcoholConsump', 'AnyHealthcare', 'NoDocbcCost', 'DiffWalk', 'Sex']
-METHODS = ['zero', 'representative', 'noise', 'knn']          # 발표의 대체 방법 4종 (0 / 대표값 / 노이즈 / k-NN)
+METHODS = ['zero', 'representative', 'noise', 'knn']          # 대체 방법 4종 (0 / 대표값 / 노이즈 / k-NN)
 SHAP_TYPES = ['interventional', 'observational', 'path-dependent']
 
 

@@ -1,4 +1,4 @@
-"""6단계: 발표에 들어간 그림을 다시 그림 (영문 라벨, Times 계열 글꼴, Okabe–Ito 색).
+"""6단계: 결과 그림 생성 (영문 라벨, Times 계열 글꼴, Okabe–Ito 색).
 출력: out/figures/  (PNG 300 dpi + PDF)
   fig03_waterfall          3장  SHAP 워터폴 예시
   fig08_beeswarm           8장  Interventional SHAP 요약 (Test 1,000명)

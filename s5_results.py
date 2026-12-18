@@ -1,4 +1,4 @@
-"""5단계: 발표에 쓴 수치를 계산해 표와 JSON으로 정리.
+"""5단계: 결과 수치를 계산해 표와 JSON으로 정리.
 출력: results_summary.json, tables/*.csv
   3장   SHAP 워터폴 예시 환자
   8장   데이터·모델 성능
