@@ -7,7 +7,7 @@
   fig12_topk_methods       12장 (a) 대체 방법별 Top-K 곡선  (b) Top − Random AUSC 차이
   fig15_rank_slopes        15장 Interventional SHAP 순위 vs 민감도 순위
   fig16_global_spearman    16장 SHAP 3종 × 대체 방법 4종 순위 Spearman
-11·12장의 k-NN 곡선은 팀 원래 코드와 같은 동점 처리(sorted)를 쓴다 (topk_sorted.pkl이 없으면 random)."""
+11·12장의 k-NN 곡선은 동점 처리 sorted를 쓴다 (topk_sorted.pkl이 없으면 random)."""
 import json
 import pickle
 import warnings
@@ -103,7 +103,7 @@ fig.axes[0].set_xlabel('SHAP value (probability units)', fontsize=8)
 fig.axes[0].set_title(f'XGBoost | Interventional SHAP, test inputs (n={N:,})', fontsize=8)
 save(fig, 'fig08_beeswarm')
 
-# ---------- 9장: SHAP 3종 (배경 맞춤 버전)
+# ---------- 9장: SHAP 3종 (배경 Train 10,000명)
 SM = pickle.load(open(OUT / 'shap3_matched.pkl', 'rb'))['SH']
 TY9 = ['interventional', 'path-dependent', 'observational']
 imp = pd.DataFrame({t: np.abs(SM[t]).mean(0) * 100 for t in TY9}, index=FEATURES)

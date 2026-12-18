@@ -1,7 +1,7 @@
 """공통 설정과 데이터 로드.
 
 환경변수 XAI_QUICK=1 이면 설명 대상을 100명으로 줄여 코드가 끝까지 도는지만 빠르게 점검한다
-(결과는 out_quick/ 에 저장, 수치는 발표와 다름).
+(결과는 out_quick/ 에 저장, 표본이 작아 전체 실행과 수치가 다름).
 """
 import os
 from pathlib import Path

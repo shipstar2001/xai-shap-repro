@@ -19,7 +19,7 @@ print('n train/val/test', len(tr), len(va), len(te),
 ev_te = te[train_test_split(np.arange(len(te)), train_size=CFG['n_explain'], stratify=y[te], random_state=SEED)[0]]
 np.savez(OUT / 'split.npz', tr=tr, va=va, te=te, ev_te=ev_te)
 
-# n_jobs=2 고정: hist 방식은 스레드 수에 따라 부동소수점 합산 순서가 달라질 수 있어 원 실험과 같게 둔다
+# n_jobs=2 고정: hist 방식은 스레드 수에 따라 부동소수점 합산 순서가 달라질 수 있어 2로 고정한다
 m = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.1, max_depth=5, subsample=1.0, colsample_bytree=1.0,
                       eval_metric='logloss', early_stopping_rounds=50, random_state=SEED, n_jobs=2, tree_method='hist')
 m.fit(X[tr], y[tr], eval_set=[(X[va], y[va])], verbose=False)

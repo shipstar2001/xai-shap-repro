@@ -5,7 +5,7 @@
   예측 변화량 = mean_b | f(x) − f(x') |
 출력: topk_{ties}.pkl  per[(shap, method)][strategy] = (N, P+1) 배열, [:, K] = 앞 K개 대체 시 예측 변화량
 예) python s4_topk.py                                   # 주 분석 (k-NN 동점 무작위)
-    python s4_topk.py --knn-ties sorted --methods knn   # 팀 원래 동점 처리 (11·12장 k-NN 곡선)"""
+    python s4_topk.py --knn-ties sorted --methods knn   # k-NN 동점 순서대로 선택 (11·12장 k-NN 곡선)"""
 import argparse
 import pickle
 import time

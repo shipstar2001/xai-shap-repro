@@ -1,7 +1,7 @@
-"""2b단계 (9장): 배경 표본을 맞춘 SHAP 3종 비교.
+"""2b단계 (9장): 배경 표본을 Train 10,000명으로 통일한 SHAP 3종 비교.
   interventional : TreeSHAP 정확 계산(interventional, model_output='probability'),
                    배경 = Observational 후보와 같은 Train 10,000명 (기준값 = 그 10,000명의 평균 예측, 13.9%)
-  observational  : s2_shap.py와 같은 이웃 50명 근사. 빈 조합의 기준값만 같은 10,000명 평균으로 바꿈
+  observational  : s2_shap.py와 같은 이웃 50명 근사. 빈 조합의 기준값은 같은 10,000명 평균
   path-dependent : s2_shap.py와 같음 (배경 표본 없이 학습 데이터 cover 사용)
 기준값 v(∅)만 바꾸면 각 순열에서 첫 번째로 들어오는 변수의 한계기여만 −δ 만큼 바뀌므로,
 observational은 다시 계산하지 않고 그 몫을 정확히 빼 준다 (전체 재계산과 수학적으로 같음).

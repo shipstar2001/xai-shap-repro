@@ -7,7 +7,7 @@
   12장  Top − Random AUSC 차이와 환자 단위 paired bootstrap 95% CI, 12개 조합의 순서
   15장  Interventional SHAP 평균 순위 vs 대체 방법별 평균 민감도 순위, Spearman ρ
   16장  SHAP 3종 × 대체 방법 4종의 변수 순위 Spearman ρ와 환자 bootstrap 95% CI
-  (참고) 환자별 순위 Spearman, 민감도 ≈ SHAP(R < 0.1) 비율"""
+  보조 지표: 환자별 순위 Spearman, 민감도 ≈ SHAP(R < 0.1) 비율"""
 import json
 import pickle
 
@@ -69,7 +69,7 @@ out['s03_waterfall'] = dict(index_in_explain_set=i0, base_pct=pp(S['phi0']), fx_
                             top7=[dict(feature=FEATURES[j], value=float(XE[i0, j]), shap_pp=pp(phiI[i0, j])) for j in top7],
                             other14_sum_pp=pp(phiI[i0].sum() - phiI[i0, top7].sum()))
 
-# ---------- 9장: SHAP 계산 방식 비교 (배경 맞춤 버전)
+# ---------- 9장: SHAP 계산 방식 비교 (배경 Train 10,000명)
 SM = pickle.load(open(OUT / 'shap3_matched.pkl', 'rb'))
 imp9 = pd.DataFrame({t: np.abs(SM['SH'][t]).mean(0) * 100 for t in SHAP_TYPES}, index=FEATURES)
 imp9.round(4).to_csv(TAB / 's09_mean_abs_shap_pp.csv')
@@ -145,7 +145,7 @@ out['s16_global_spearman'] = {t: {m: r1(t16[(t16.shap == t) & (t16.method == m)]
                               for t in ['interventional', 'path-dependent', 'observational']}
 out['s16_range'] = [r1(t16.rho.min(), 2), r1(t16.rho.max(), 2)]
 
-# ---------- (참고) 발표 본문에는 없지만 질의응답에 쓸 수 있는 값
+# ---------- 보조 지표: 환자별 순위 Spearman, 민감도 ≈ SHAP 비율
 pat = pd.DataFrame({t: {m: np.nanmean(rho_rows(np.abs(SH[t]), D[m])) for m in METHODS} for t in SHAP_TYPES})
 pat.round(4).to_csv(TAB / 'supp_spearman_per_patient.csv')
 out['supp_spearman_per_patient'] = {t: {m: r1(v, 2) for m, v in pat[t].items()} for t in pat}

@@ -46,7 +46,7 @@ class Perturber:
 
     knn_ties: k-NN에서 거리가 같은 이웃을 고르는 방식
       'random' = 환자별 고정 난수로 동점을 무작위로 나눔 (민감도, AUSC 요약표의 주 분석)
-      'sorted' = argpartition 결과 순서 그대로 (팀 원래 코드 방식, 11·12장의 k-NN 곡선)
+      'sorted' = argpartition 결과 순서 그대로 (11·12장의 k-NN 곡선)
     """
 
     def __init__(self, Xt, seed, knn_ties='random'):
@@ -56,8 +56,8 @@ class Perturber:
         self.X, self.n, self.knn_ties = Xt, len(Xt), knn_ties
         self.pool_z = (POOL - MU) / SD
         self.X_z = (Xt - MU) / SD
-        # 아래 한 줄은 발표에서 뺀 '주변분포 대체'용 난수다. 쓰지 않지만, 뒤따르는 난수열을
-        # 원 실험과 같게 유지하려고 같은 순서로 뽑아 둔다 (지우면 노이즈·k-NN 결과가 달라짐).
+        # 아래 한 줄은 쓰지 않는 예비 난수 블록이다. 뒤따르는 노이즈·k-NN 난수열이 이 블록 다음 위치에서
+        # 시작하도록 고정되어 있으므로 지우면 노이즈·k-NN 결과가 reference/ 와 달라진다.
         _ = r.integers(0, len(POOL), size=(self.n, B))
         g = r.normal(0, 1, size=(self.n, B, P)) * (CFG['noise_sd_frac'] * SD)
         noisy = np.clip(np.round(Xt[:, None, :] + g), LO, HI)

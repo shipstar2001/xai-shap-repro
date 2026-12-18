@@ -2,7 +2,7 @@
   민감도_ij = mean_b | f(x_i) − f(x_i에서 변수 j만 대체) |   (0·대표값은 b = 1, 노이즈·k-NN은 B = 10회 평균)
 출력: sens_{ties}.pkl  (D: 절댓값 평균, DS: 부호 있는 평균 f(x') − f(x))
 예) python s3_sens.py                      # 주 분석: k-NN 동점 무작위 분리
-    python s3_sens.py --knn-ties sorted    # 팀 원래 동점 처리 (참고)"""
+    python s3_sens.py --knn-ties sorted    # k-NN 동점 순서대로 선택 (참고)"""
 import argparse
 import pickle
 import time

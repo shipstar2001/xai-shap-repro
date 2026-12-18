@@ -4,7 +4,7 @@
   observational  : k-NN 조건부 근사(Aas 방식). 아는 변수 x_S는 고정하고, 나머지는 x_S만으로 거리를 잰
                    이웃 50명(후보 Train 10,000명)의 값으로 채움. 빈 조합 = 기준값, 전체 조합 = f(x).
   path-dependent : TreeSHAP(tree_path_dependent, 로그오즈) → 환자별 할선 기울기로 확률 척도로 환산.
-※ 9장(SHAP 계산 방식 비교)은 배경 표본을 Train 10,000명으로 맞춘 s2b_shap_matched.py 결과를 쓴다.
+※ 9장(SHAP 계산 방식 비교)은 배경 표본이 Train 10,000명인 s2b_shap_matched.py 결과를 쓴다.
 출력: shap3.pkl"""
 import pickle
 import time
